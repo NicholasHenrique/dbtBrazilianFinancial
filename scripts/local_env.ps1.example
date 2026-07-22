@@ -1,0 +1,27 @@
+# Local development environment setup — TEMPLATE.
+#
+# Copy this file and fill in your own values:
+#   Copy-Item scripts\local_env.ps1.example scripts\local_env.ps1
+# Then edit scripts\local_env.ps1 (GCP_PROJECT_ID and GCP_KEYFILE_PATH below)
+# and dot-source it (note the leading ". "), not just run it — dot-sourcing
+# is required so the venv activation and environment variables affect your
+# current shell instead of a child scope that exits immediately:
+#   . .\scripts\local_env.ps1
+
+python -m venv .venv
+.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+
+New-Item -ItemType Directory -Force "$env:USERPROFILE\.dbt" | Out-Null
+$profilePath = "$env:USERPROFILE\.dbt\profiles.yml"
+if (-not (Test-Path $profilePath)) {
+    Copy-Item profiles.yml.example $profilePath
+} else {
+    Write-Host "$profilePath already exists — leaving it untouched."
+}
+
+$env:GCP_PROJECT_ID = "your-project-id"
+$env:GCP_KEYFILE_PATH = "C:\absolute\path\to\sa-key.json"
+
+dbt deps
+dbt debug

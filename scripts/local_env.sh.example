@@ -1,0 +1,39 @@
+#!/usr/bin/env bash
+# Local development environment setup — TEMPLATE.
+#
+# Copy this file and fill in your own values:
+#   cp scripts/local_env.sh.example scripts/local_env.sh
+# Then edit scripts/local_env.sh (GCP_PROJECT_ID and GCP_KEYFILE_PATH below)
+# and run it with `source`, not `./scripts/local_env.sh` — sourcing is
+# required so the venv activation and exported variables affect your
+# current shell instead of a subshell that exits immediately:
+#   source scripts/local_env.sh
+#
+# scripts/local_env.sh is gitignored on purpose, since your copy will
+# contain a real GCP project ID and a local filesystem path to your service
+# account key.
+#
+# Safe to re-run. Every step here is idempotent (venv creation, pip install,
+# mkdir, dbt deps, dbt debug) except copying profiles.yml.example, which is
+# skipped below if ~/.dbt/profiles.yml already exists, so a second run won't
+# silently overwrite any manual edits you've made to your local dbt profile.
+
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+
+mkdir -p ~/.dbt
+if [ ! -f ~/.dbt/profiles.yml ]; then
+    cp profiles.yml.example ~/.dbt/profiles.yml
+else
+    echo "~/.dbt/profiles.yml already exists — leaving it untouched."
+fi
+
+export GCP_PROJECT_ID="your-project-id"
+# On Git Bash on Windows, dbt/python are native Windows binaries and can't
+# resolve POSIX-style paths (C:\Users\...) — use a Windows-style path with
+# backward slashes instead, e.g. "C:\Users\you\path\to\sa-key.json".
+export GCP_KEYFILE_PATH="C:\Users\you\path\to\sa-key.json"
+
+dbt deps
+dbt debug
