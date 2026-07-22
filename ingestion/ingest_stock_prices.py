@@ -47,7 +47,7 @@ def ingest_ticker(client, ticker: str) -> None:
         print(f"{ticker}: no new data since {start_date}.")
         return
 
-    load_dataframe(client, df, RAW_TABLE)
+    load_dataframe(client, df, RAW_TABLE, key_columns=["ticker", "reference_date"])
     print(f"{ticker}: loaded {len(df)} new row(s) starting {start_date}.")
 
 def main() -> None:

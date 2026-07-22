@@ -81,7 +81,7 @@ def ingest_series(table_name: str, series_code: int) -> None:
         print(f"{table_name}: no new data since {start_date}.")
         return
 
-    load_dataframe(client, df, table_name)
+    load_dataframe(client, df, table_name, key_columns=["reference_date"])
     print(f"{table_name}: loaded {len(df)} new row(s) starting {start_date}.")
 
 def main() -> None:
