@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: stg_market__stock_prices
+    description: Daily closing prices for tracked tickers, one row per ticker per day.
+    columns:
+      - name: ticker
+        tests:
+          - not_null
+      - name: reference_date
+        tests:
+          - not_null
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [ticker, reference_date]

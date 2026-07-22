@@ -1,0 +1,16 @@
+version: 2
+
+sources:
+  - name: market_raw
+    description: Raw daily stock price data ingested from Yahoo Finance.
+    schema: raw
+    tables:
+      - name: stock_prices
+        description: Daily closing prices for tracked tickers.
+        columns:
+          - name: reference_date
+            tests:
+              - not_null
+          - name: ticker
+            tests:
+              - not_null

@@ -1,0 +1,36 @@
+version: 2
+
+sources:
+  - name: bcb_raw
+    description: Raw time series ingested from the Brazilian Central Bank (BCB) SGS and Focus APIs.
+    schema: raw
+    tables:
+      - name: selic_daily
+        description: Daily Selic policy rate (SGS series 11).
+        columns:
+          - name: reference_date
+            tests:
+              - not_null
+      - name: cambio_ptax_daily
+        description: Daily USD/BRL PTAX selling rate (SGS series 1).
+        columns:
+          - name: reference_date
+            tests:
+              - not_null
+      - name: ipca_monthly
+        description: Monthly IPCA inflation rate (SGS series 433).
+        columns:
+          - name: reference_date
+            tests:
+              - not_null
+      - name: focus_ipca_expectations
+        description: >
+          Daily snapshot of the market median forecast for annual IPCA,
+          published by the BCB Focus survey. Appended in full on every run.
+        columns:
+          - name: forecast_date
+            tests:
+              - not_null
+          - name: target_year
+            tests:
+              - not_null
