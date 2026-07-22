@@ -1,0 +1,28 @@
+# dbt
+target/
+dbt_packages/
+logs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Claude
+.claude/
+
+#GitHub
+.github/
+
+# Secrets
+.env
+*-key.json
+*.json
+
+# Local env setup scripts (contain a real project ID and keyfile path) —
+# only the .example templates are committed.
+scripts/local_env.sh
+scripts/local_env.ps1
+
+package-lock.yml

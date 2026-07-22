@@ -1,0 +1,20 @@
+# Copy this file to ~/.dbt/profiles.yml (create the ~/.dbt folder if needed)
+# and fill in your own values. Never commit your real profiles.yml.
+#
+# GCP_PROJECT_ID and GCP_KEYFILE_PATH are read from environment variables,
+# so set them in your shell before running dbt, e.g.:
+#   export GCP_PROJECT_ID=my-gcp-project
+#   export GCP_KEYFILE_PATH=/absolute/path/to/service-account-key.json
+
+macro_dashboard:
+  target: dev
+  outputs:
+    dev:
+      type: bigquery
+      method: service-account
+      project: "{{ env_var('GCP_PROJECT_ID') }}"
+      dataset: dbt_dev
+      keyfile: "{{ env_var('GCP_KEYFILE_PATH') }}"
+      threads: 4
+      location: US
+      timeout_seconds: 300

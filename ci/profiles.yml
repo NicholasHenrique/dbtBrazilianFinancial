@@ -1,0 +1,15 @@
+# Profile used only by GitHub Actions. Authentication is handled by the
+# google-github-actions/auth step, which sets up Application Default
+# Credentials — so no keyfile path is needed here (method: oauth).
+
+macro_dashboard:
+  target: ci
+  outputs:
+    ci:
+      type: bigquery
+      method: oauth
+      project: "{{ env_var('DBT_GCP_PROJECT') }}"
+      dataset: "{{ env_var('DBT_GCP_DATASET') }}"
+      threads: 4
+      location: US
+      timeout_seconds: 300
