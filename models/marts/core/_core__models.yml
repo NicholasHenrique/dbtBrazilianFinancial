@@ -1,0 +1,42 @@
+version: 2
+
+models:
+  - name: dim_assets
+    description: One row per tracked ticker with a human-readable asset name.
+    columns:
+      - name: ticker
+        tests:
+          - unique
+          - not_null
+
+  - name: fct_macro_indicators
+    description: Long-format daily macroeconomic indicators (Selic, USD/BRL, IPCA).
+    columns:
+      - name: indicator_name
+        tests:
+          - accepted_values:
+              arguments:
+                values: ['selic', 'usd_brl', 'ipca']
+      - name: reference_date
+        tests:
+          - not_null
+
+  - name: fct_stock_prices
+    description: Daily stock prices with computed daily and cumulative returns.
+    columns:
+      - name: ticker
+        tests:
+          - not_null
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [ticker, reference_date]
+
+  - name: fct_ipca_forecast_vs_actual
+    description: >
+      Compares the BCB Focus median IPCA forecast for a given year against the
+      realized yearly IPCA, sourced from the versioned Focus snapshot.
+    columns:
+      - name: target_year
+        tests:
+          - not_null
