@@ -12,9 +12,6 @@ venv/
 # Claude
 .claude/
 
-#GitHub
-.github/
-
 # Secrets
 .env
 *-key.json
