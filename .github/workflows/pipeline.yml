@@ -1,0 +1,43 @@
+name: Brazilian Financial Data Pipeline with dbt
+
+on:
+  schedule:
+    # 23:00 UTC = 20:00 BRT, weekdays, after the B3 market close.
+    - cron: '0 23 * * 1-5'
+  workflow_dispatch: {}
+
+jobs:
+  run-pipeline:
+    runs-on: ubuntu-latest
+    env:
+      GCP_PROJECT_ID: ${{ secrets.GCP_PROJECT_ID }}
+      BQ_RAW_DATASET: raw
+      DBT_GCP_PROJECT: ${{ secrets.GCP_PROJECT_ID }}
+      DBT_GCP_DATASET: dbt_dev
+      DBT_PROFILES_DIR: ${{ github.workspace }}/ci
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python dependencies
+        run: pip install -r requirements.txt
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          credentials_json: ${{ secrets.GCP_SA_KEY }}
+
+      - name: Run ingestion scripts
+        run: python -m ingestion.run_all
+
+      - name: Install dbt packages
+        run: dbt deps
+
+      - name: Build models, snapshots and tests
+        run: dbt build
