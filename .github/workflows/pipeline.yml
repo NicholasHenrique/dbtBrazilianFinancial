@@ -1,9 +1,13 @@
 name: Brazilian Financial Data Pipeline with dbt
 
 on:
-  schedule:
-    # 03:00 UTC = 00:00 BRT, weekdays, after the B3 market close.
-    - cron: '0 3 * * 1-5'
+  # The daily schedule is intentionally disabled to avoid unattended runs
+  # (and any BigQuery/API usage) while this is a portfolio project. Trigger
+  # it manually from the Actions tab ("Run workflow") to demonstrate it.
+  # To re-enable automatic runs, uncomment the block below:
+  # schedule:
+  #   # 03:00 UTC = 00:00 BRT, weekdays, after the B3 market close.
+  #   - cron: '0 3 * * 1-5'
   workflow_dispatch: {}
 
 jobs:

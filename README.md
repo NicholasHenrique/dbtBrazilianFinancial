@@ -178,10 +178,12 @@ contents in two places: your local machine (step 3) and a GitHub secret
      copy everything, paste it as the secret value).
 3. Go to **Settings → Actions → General** and confirm Actions are allowed to
    run for this repository.
-4. The workflow in `.github/workflows/pipeline.yml` runs automatically on
-   weekdays at 23:00 UTC (20:00 BRT, after the B3 market closes). You can
-   also trigger it manually from the **Actions** tab via **Run workflow**
-   (enabled by the `workflow_dispatch` trigger).
+4. The daily `schedule` trigger in `.github/workflows/pipeline.yml` is
+   commented out on purpose, so this stays a portfolio piece that doesn't
+   run unattended (and doesn't consume BigQuery/API usage) on its own.
+   Trigger it manually from the **Actions** tab via **Run workflow**
+   (enabled by the `workflow_dispatch` trigger) to demonstrate it. Uncomment
+   the `schedule:` block if you want it to run automatically again.
 
 ---
 
