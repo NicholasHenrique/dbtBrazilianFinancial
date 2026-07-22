@@ -25,6 +25,11 @@ def fetch_sgs_series(series_code: int, start_date: date, end_date: date) -> pd.D
     }
 
     response = requests.get(url, params=params, headers=BCB_REQUEST_HEADERS, timeout=30)
+    if response.status_code == 404:
+        # The API returns 404 (instead of an empty 200 payload) when there's
+        # no published value yet in the requested window, e.g. querying
+        # "today" before today's rate has been released.
+        return pd.DataFrame(columns=["reference_date", "value"])
     response.raise_for_status()
     payload = response.json()
 
